@@ -8,6 +8,7 @@
 - 🍽️ 企业餐饮品牌门店查询
 - 🏪 线下店铺信息搜索
 - 📊 餐饮品牌门店统计
+- 🚚 企业餐饮合作供应商查询
 
 ## 环境要求
 
@@ -205,6 +206,18 @@ python server/mcp_server.py streamable-http
   - `count`: 门店数量
 - `provinceStatsTotal`: 省份分布数量
 
+### 5. store_bigdata_catering_suppliers
+**功能**: 企业餐饮合作供应商查询
+
+查询企业关联的餐饮合作供应商明细信息。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id
+- `keywordType` (可选): 主体类型 - name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码
+
+**返回值**:
+- 企业餐饮合作供应商明细列表
+
 ## 使用场景
 
 1. **餐饮企业管理**: 了解企业旗下品牌门店分布和经营状况
@@ -242,4 +255,7 @@ python server/mcp_server.py streamable-http
 ### store_bigdata_restaurant_branch_stats (餐饮品牌门店统计)
 1. 统计海底捞品牌在各个城市的门店数量
 2. 星巴克在各个省份的门店分布统计
-3. 分析肯德基的门店地理分布情况 
+3. 分析肯德基的门店地理分布情况
+
+### store_bigdata_catering_suppliers (企业餐饮合作供应商查询)
+1. 查询某连锁餐饮品牌的合作供应商明细
