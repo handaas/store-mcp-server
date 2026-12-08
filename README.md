@@ -9,6 +9,10 @@
 - 🏪 线下店铺信息搜索
 - 📊 餐饮品牌门店统计
 - 🚚 企业餐饮合作供应商查询
+- 🏬 企业分支机构网络查询
+- 🌐 企业对外投资与子公司穿透查询
+- ⚖️ 企业法律诉讼风险概况核查
+- 🚨 企业行政处罚记录核查
 
 ## 环境要求
 
@@ -110,6 +114,20 @@ python server/mcp_server.py streamable-http
 
 
 ## 可用工具
+
+本服务共提供 **9 个工具**：
+
+| 序号 | 工具英文名 | 工具中文名 | 核心说明 |
+| ---: | --- | --- | --- |
+| 1 | `store_bigdata_fuzzy_search` | 关键词查询企业 | 按企业名称、人名、品牌、产品、岗位等关键词模糊查询相关企业列表 |
+| 2 | `store_bigdata_company_restaurant_branches` | 企业旗下餐饮品牌门店 | 根据输入的企业信息（如企业名称、注册号、统一社会信用代码或企业id）查询并返回该企业旗下餐饮品牌门… |
+| 3 | `store_bigdata_offline_store_search` | 线下店铺搜索 | 提供线下店铺的搜索功能，通过输入店铺名称、类目、消费区间、店铺状态、地理位置等条件，返回符合条… |
+| 4 | `store_bigdata_restaurant_branch_stats` | 餐饮品牌门店统计 | 品牌ID获取特定餐饮品牌在各城市及省份的门店分布情况，包括各城市和省份的门店数量统计 |
+| 5 | `store_bigdata_catering_suppliers` | 企业餐饮合作供应商 | 查询企业餐饮合作供应商明细 |
+| 6 | `store_bigdata_enterprise_branch_info` | 分支机构 | 查询企业全国分公司与营业部等工商分支机构清单及经营状态 |
+| 7 | `store_bigdata_enterprise_invest_info` | 对外投资 | 查询企业控股及参股子公司清单、持股比例、认缴金额与经营状态 |
+| 8 | `store_bigdata_litigation_risk_profile` | 法律诉讼风险概况 | 汇总法院公告、立案、开庭、裁判文书、被执行人、失信与限高等诉讼风险记录 |
+| 9 | `store_bigdata_penalties` | 行政处罚 | 查询企业受到的监管行政处罚事由、处罚结果、决定机关与日期 |
 
 ### 1. store_bigdata_fuzzy_search
 **功能**: 企业关键词模糊查询
@@ -217,6 +235,57 @@ python server/mcp_server.py streamable-http
 
 **返回值**:
 - 企业餐饮合作供应商明细列表
+
+### 6. store_bigdata_enterprise_branch_info
+**功能**: 分支机构
+
+查询企业工商公示的分支机构信息，返回分公司名称、负责人、成立日期、所在地区与经营状态，用于核验区域网点与母体直营门店布局。
+
+**参数**:
+- `keyword` (必需): 企业全称
+
+**返回值**:
+- `total`: 分支机构总数
+- `resultList`: 分支机构列表（含机构名称、负责人、成立日期与经营状态等）
+
+### 7. store_bigdata_enterprise_invest_info
+**功能**: 对外投资
+
+查询企业对外投资信息，返回被投资企业名称、统一社会信用代码、持股比例、认缴出资额、法定代表人与经营状态，用于集团子公司归集与关联排查。
+
+**参数**:
+- `keyword` (必需): 企业全称
+
+**返回值**:
+- `total`: 对外投资企业总数
+- `resultList`: 对外投资列表（含被投资企业名称、持股比例、认缴金额、成立日期与经营状态等）
+
+### 8. store_bigdata_litigation_risk_profile
+**功能**: 法律诉讼风险概况
+
+查询企业法律诉讼风险概况，汇总法院公告、立案公告、开庭公告、裁判文书、被执行人、失信被执行人及限制高消费等统计与明细。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id，如果没有企业全称则先调取fuzzy_search接口获取企业全称。
+- `keywordType` (可选): 主体类型 - 主体类型枚举（name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码）
+
+**返回值**:
+- `courtAnnouncementCount` / `filingCount` / `courtHearingCount`: 法院公告、立案与开庭统计
+- `judgmentCount` / `executedCount` / `dishonestCount` / `highConsumptionCount`: 裁判文书、被执行、失信与限高统计
+- 各类司法涉诉记录列表与风险概况明细
+
+### 9. store_bigdata_penalties
+**功能**: 行政处罚
+
+查询企业受到的行政处罚记录，包含处罚决定书文号、违法事实、处罚结果、决定机关及处罚日期，用于合规与经营风险核验。
+
+**参数**:
+- `matchKeyword` (必需): 匹配关键词 - 企业名称/注册号/统一社会信用代码/企业id，如果没有企业全称则先调取fuzzy_search接口获取企业全称。
+- `keywordType` (可选): 主体类型 - 主体类型枚举（name：企业名称，nameId：企业id，regNumber：注册号，socialCreditCode：统一社会信用代码）
+
+**返回值**:
+- `total`: 行政处罚记录总数
+- `resultList`: 行政处罚明细列表（含违法行为类型、处罚内容、决定机关、决定文书号与处罚日期等）
 
 ## 使用场景
 
